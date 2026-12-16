@@ -47,8 +47,8 @@ const USER_PAGES = Object.freeze({
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "สกร.ระดับเขตบางรัก",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbzGOcbm-5oerlRH5T0z_HPn-wddQVySLeUqL29zObB8LcHmFTW7L101G3zxX_ucfX-y/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxbrG5aYd2c0Fzz7aZ0qjqY3I1lDgnw4Wm2DUWo_oRzlfXP453wHSXgdv8Y3K5ZgMic/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwM4gnlQXTPrFieSk7UyGnhtBM8mjXvkHuZPl1aHmI-tCyv-fW6rSNEPNcBhiJ6aXp_/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxSlbP62_ViE6bbM3lAbTyp6aFJB9ZMvNMoyZUmzaaVbNixajDDYrLq45cdbD6pmkHz/exec',
       CACHE_PREFIX: 'LP360:DISTRICT:ROOT:'
     }),
     silom: Object.freeze({
