@@ -11,32 +11,32 @@
 
 const USER_PAGES = Object.freeze({
   '5': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbzdAKhonGUj6_kCjxqaFC-C-ZpDWx1BDNLYB5Rr_PdnNgeNYshkUTu9dL7LP24Uu1PQlg/exec',
+    EXEC_URL: 'https://script.google.com/macros/s/AKfycbxvO6KPb3SFNGVwryBgsx9YtlbAFd4Rq0E9nJ6mhmpJtU1ra9_KYNLPH9YzMyly1nNo/exec',
     SEO_TITLE: 'ศกร.ระดับแขวงมหาพฤฒาราม',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
   '4': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbwW-IiQe1mZNtGZYSAk1Je21U6G1oV8VDwkRpBHhLQFjSksD2jjulQ5WPP7gy2_OCBXgg/exec',
+    EXEC_URL: 'https://script.google.com/macros/s/AKfycbyhblyH3SKcKWnbLiP1weR2U9tQJE714w3cOqFwqGjuHTpEVwzFEFz_x7GncSBzSbFE/exec',
     SEO_TITLE: 'ศกร.ระดับแขวงสี่พระยา',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
     '1': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbxbrG5aYd2c0Fzz7aZ0qjqY3I1lDgnw4Wm2DUWo_oRzlfXP453wHSXgdv8Y3K5ZgMic/exec',
+    EXEC_URL: 'https://script.google.com/macros/s/AKfycby1eReoywgp5IOvdgcSJvfBDd-J5QdnZtH8d_6_8FE_WpR7cO8L4nqDNJbbpLrt6Ezo/exec',
     SEO_TITLE: 'ศกร.ระดับแขวงสีลม',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
     '6': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbwVcmoq6s7FIyjn8KRSoWbcsU936-HgTHGJAMeoP87y2amc__RGHbNPWyUUIwYhDtEH7A/exec',
+    EXEC_URL: 'https://script.google.com/macros/s/AKfycbzyDs_MccWV0690_NS9ZEJ2Qd0LrDrigxmyEFfaCDSWi5BdR4xKVvQAYB51lqhQ5179/exec',
     SEO_TITLE: 'ศกร.ระดับแขวงสุริยวงศ์',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
   '3': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbytWX0psf7c4a88mgfeDnnOy13x4KcPSpS32G66NTm32igiHb2y-c0QqzkrgWpf4l0J/exec',
+    EXEC_URL: 'https://script.google.com/macros/s/AKfycbz8qPIyUKeTX4T4mE7Bh5vF3qVOYtvG2NHf0RoVhIiGmLx4f-dZwnHoKJWtp7fcBqMy/exec',
     SEO_TITLE: 'ศกร.ระดับระดับแขวงบางรัก',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
    'admin': Object.freeze({
-    EXEC_URL: 'https://script.google.com/macros/s/AKfycbzKjAvy0NQXPI0vG-BkeAu1tmYEaooUHabIQUfwZ2Hn00prrOfCtLWHz6QewWA6qVPqgw/exec',
+    EXEC_URL: '',
     SEO_TITLE: 'สกร.ระดับระดับเขตบางรัก',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   })
@@ -55,47 +55,47 @@ const USER_PAGES = Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับแขวงสีลม",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbzdxC1rPWTuehzRtKKgzKOhiwFLYz5i6-e4Ak9wsDnRd3lMtNnI2KqKS90PdOPUPsVH/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxbrG5aYd2c0Fzz7aZ0qjqY3I1lDgnw4Wm2DUWo_oRzlfXP453wHSXgdv8Y3K5ZgMic/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxGT4R5YWxozCm51SVqjRrc60TIyU288A2qmth9wvxTTVEDgcauyj_pfkj11TPOiAxX/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycby1eReoywgp5IOvdgcSJvfBDd-J5QdnZtH8d_6_8FE_WpR7cO8L4nqDNJbbpLrt6Ezo/exec',
       CACHE_PREFIX: 'LP360:TAMBOL:SILOM:'
     }),
    mahaphruettharam: Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับแขวงมหาพฤฒาราม",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbyXrG7HZVrpflXKo-rr4jf2Ez79NqWpSEgh6bBD0OXSrk5oX9_SWl4CatDBFX5gS8c-RA/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbzdAKhonGUj6_kCjxqaFC-C-ZpDWx1BDNLYB5Rr_PdnNgeNYshkUTu9dL7LP24Uu1PQlg/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbyFxtPE4UUJfjM_yk78fan6kEHR6itga9IEKvSYuiI_QuuL_tw4pRzP3OaCDSanbbcXfA/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxvO6KPb3SFNGVwryBgsx9YtlbAFd4Rq0E9nJ6mhmpJtU1ra9_KYNLPH9YzMyly1nNo/exec',
       CACHE_PREFIX: 'LP360:TAMBOL:MAHAPHRUETTHARAM:'
     }),
     suriyawong: Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับแขวงสุริยวงศ์",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbx3crJbF9_X-uCceAGffUWWbzRUYY8XMidD606YEIPbF_IzDtqbmy2cD-qa2JCGRBP3/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwVcmoq6s7FIyjn8KRSoWbcsU936-HgTHGJAMeoP87y2amc__RGHbNPWyUUIwYhDtEH7A/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbxkQ9ZwFSgd0ghv-tNIhcgjnuMv-iXrOQePzM9O3-NxbPjnQB2_o9uYAMqbzhDp86g/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbzyDs_MccWV0690_NS9ZEJ2Qd0LrDrigxmyEFfaCDSWi5BdR4xKVvQAYB51lqhQ5179/exec',
       CACHE_PREFIX: 'LP360:TAMBOL:SURIYAWONG:'
     }),
     siphraya: Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับแขวงสี่พระยา",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycby4zrYBs2oTyzy_NdWxRimVFTEJUdvb6_TclonS4MlFLlVqmOdaYFucnVnXV3FaFPQs_A/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwW-IiQe1mZNtGZYSAk1Je21U6G1oV8VDwkRpBHhLQFjSksD2jjulQ5WPP7gy2_OCBXgg/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwIlXwwVKIm8e6T7K3b2NESGfVKWQ6iqGrwX4-UQm1FwFHmWZ4MuYJn-L0OJEpRvg4rYA/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbyhblyH3SKcKWnbLiP1weR2U9tQJE714w3cOqFwqGjuHTpEVwzFEFz_x7GncSBzSbFE/exec',
       CACHE_PREFIX: 'LP360:TAMBOL:SIPHRAYA:'
     }),
       bangrak: Object.freeze({
       SITE_TYPE: 'TAMBOL',
       SEO_TITLE: "ศกร.ระดับแขวงบางรัก",
       SEO_DESCRIPTION: "เรียนได้ทุกที่ ทุกเวลา ทุกช่วงวัย",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwuKYgVZRYIbujm1hHv4lQchRIPaKN-X300y7jOHgcNyvK_60-CFOzadomro0e4HVS59A/exec',
-      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbytWX0psf7c4a88mgfeDnnOy13x4KcPSpS32G66NTm32igiHb2y-c0QqzkrgWpf4l0J/exec',
+      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbz3tNq0-c4QMPq7PPFKJX3SylOXlGtwI22L2nXXhTalXHIAfwlgpgpC3apjG72lLNQm/exec',
+      STUDENT_PROFILE_EXEC_URL: 'https://script.google.com/macros/s/AKfycbz8qPIyUKeTX4T4mE7Bh5vF3qVOYtvG2NHf0RoVhIiGmLx4f-dZwnHoKJWtp7fcBqMy/exec',
       CACHE_PREFIX: 'LP360:TAMBOL:BANGRAK:'
     }),
     library: Object.freeze({
       SITE_TYPE: 'LIBRARY',
       SEO_TITLE: "เว็บไซต์ห้องสมุด",
       SEO_DESCRIPTION: "เว็บไซต์ห้องสมุดประชาชน",
-      MAIN_EXEC_URL: 'https://script.google.com/macros/s/AKfycbwjxamEm78z1EzEg29ZdAOlsicha9sBB_c0wqYaVU8vqm8YBcbk1fxlOeApojTfJkb9/exec',
+      MAIN_EXEC_URL: '',
       CACHE_PREFIX: 'LP360:LIBRARY:MAIN:'
     }),
   });
