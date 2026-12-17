@@ -7,6 +7,8 @@
   var pending = null;
   var activeTemplate = templateName();
   var panelOpen = false;
+  // Shared state: used by initialization, asynchronous callbacks and the editor.
+  var savingHero=false, unsavedHero=false;
   var drag = null;
   var lastHeroImageUrl = '';
   var overlayObserver = null;
@@ -234,7 +236,7 @@
       committed=clone(cfg);
       if(cfg.configured) writeCache(t,cfg); else clearCache(t);
       applyConfig(cfg);
-      if(data.source==='server')window.LP360_V4?.mark('heroStyle');
+      window.LP360_V4?.mark('heroStyle');
       return true;
     }
     if(adoptCritical(window.LP360_UI_CRITICAL_DATA)) return;
@@ -263,7 +265,6 @@
     var overlayOpacity=document.getElementById('heroOverlayOpacity');
     var overlayModeButtons=panel.querySelectorAll('[data-hero-overlay-mode]');
 
-    var savingHero=false, unsavedHero=false;
     function setHeroSaving(value){ savingHero=value; saveBtn.disabled=value; saveBtn.classList.toggle('is-saving',value); saveBtn.setAttribute('aria-busy',value?'true':'false'); closeBtn.disabled=value; cancelBtn.disabled=value; }
   function showUnsavedWarning(){
     var existing=document.getElementById('lp360UnsavedWarning');
@@ -350,5 +351,15 @@
     setTimeout(function(){fetchSetting(next).catch(function(err){console.warn('hero content setting:',err);});},40);
   });
 
+  window.addEventListener('lp360:hybrid-ui-applied',function(e){
+    if(panelOpen||savingHero||!e.detail||e.detail.source!=='server')return;
+    var t=templateName(e.detail.template);
+    if(t!==templateName())return;
+    activeTemplate=t;
+    var cfg=normalizeConfig(e.detail.hero||{configured:false,template:t});
+    committed=clone(cfg);
+    if(cfg.configured)writeCache(t,cfg);else clearCache(t);
+    applyConfig(cfg);
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){applyInitial();setupUi();},{once:true}); else {applyInitial();setupUi();}
 })();

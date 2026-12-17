@@ -1,15 +1,8 @@
-LP360 CENTRAL CONFIG / STORAGE ISOLATION VALIDATION
-Date: 2026-09-30
+LP360 CENTRAL CONFIG
 
-HTML pages checked: 81
-JavaScript syntax: checked separately with node --check
-Central MAIN+PROFILE endpoints in sites-config.js: 6
-Validation issues: 0
-
-Structure:
 - /index.html = district
-- /tambon1/index.html = tambon template/site 1
-- /tambon2 and /tambon3 = empty placeholders (.gitkeep)
-- /library/index.html = library
-- /sites-config.js = central MAIN + Student Profile /exec config
-- /site-bootstrap.js = per-site localStorage/sessionStorage namespace isolation
+- /pongyangkhok/, /nonglom/, /maesan/, /special14/, /wokaew/, /wiangtan/, /hangchat/, /special13/ = tambol
+- /library/ = library
+- /user/1.html ถึง /user/8.html = หน้า User
+- /sites-config.js = ตั้งค่า URL, SEO และ CACHE_PREFIX
+- /site-bootstrap.js = แยกพื้นที่จัดเก็บของแต่ละเว็บไซต์

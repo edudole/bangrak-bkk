@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <script src="sites-config.js?v=20260930-central-2"></script>
+  <script src="sites-config.js?v=20261129-homefast-2"></script>
   <script src="site-bootstrap.js?v=20260930-isolation-2"></script>
 
   <meta charset="UTF-8">
@@ -277,6 +277,7 @@
 
   <!-- ใส่ Footer เดิมของเว็บไซต์ตรงนี้ -->
 
+  <script src="public-page-data.js?v=20261129-1"></script>
   <script>
     (() => {
       'use strict';
@@ -378,7 +379,7 @@
                 <img
                   src="${image}"
                   alt="${title}"
-                  loading="lazy"
+                  loading="lazy" decoding="async"
                   onerror="this.onerror=null;this.src='https://placehold.co/900x650?text=Activity';">
               </a>
 
@@ -416,21 +417,7 @@
           document.getElementById('activityAllStatus');
 
         try {
-          const response = await fetch(
-            ACTIVITY_API_URL + '&_t=' + Date.now(),
-            {
-              method:'GET',
-              cache:'no-store'
-            }
-          );
-
-          if (!response.ok) {
-            throw new Error(
-              `HTTP ${response.status}`
-            );
-          }
-
-          const result = await response.json();
+          const result = await window.LP360PublicPageData.load(ACTIVITY_API_URL);
 
           if (!result.success) {
             throw new Error(

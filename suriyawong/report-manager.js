@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'https://script.google.com/macros/s/AKfycbxba2Enfzaz4wu7supLpkW2V-3aQLk4AG6KtPjc6GczcifG4J7wXpcE85pmAZsoKXdBhg/exec';
+const API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL) || '';
 const TYPES=['การเรียนรู้ตลอดชีวิต','การเรียนรู้เพื่อพัฒนาตนเอง','การเรียนรู้เพื่อคุณวุฒิตามระดับ','อื่นๆ'];
 const state={items:[],posterKey:'',query:'',page:1};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));

@@ -80,16 +80,13 @@
     }).join('');
   }
 
-  async function loadCourses() {
+  async function loadCourses(event) {
     const status = document.getElementById('courseStatus');
     const body = document.getElementById('courseTableBody');
     const count = document.getElementById('courseCount');
 
     try {
-      const response = await fetch(API_URL, { method: 'GET', cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-      const result = await response.json();
+      const result = await window.LP360PublicPageData.load(API_URL, event?.type.endsWith('-admin-updated'));
       if (result.success === false) throw new Error(result.message || 'โหลดข้อมูลไม่สำเร็จ');
 
       courseOptions = Array.isArray(result.options) ? result.options : [];

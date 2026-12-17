@@ -1,61 +1,75 @@
-LP360 FAST V3 - บางรัก
-ปรับต่อจากต้นฉบับ bangrak-bkk-main.zip โดยใช้ FAST V3 ของคลองหลวงเป็นต้นแบบ
+LP360 FAST V3 — Hybrid Public Snapshot + Live API
 วันที่ 14 ธันวาคม 2569
 
-หน้าแรกทั้งหมด 7 หน้า (คงโครงสร้างเดิม)
-  index.html                     เขตบางรัก
-  bangrak/index.html             แขวงบางรัก
-  mahaphruettharam/index.html    แขวงมหาพฤฒาราม
-  silom/index.html               แขวงสีลม
-  siphraya/index.html            แขวงสี่พระยา
-  suriyawong/index.html          แขวงสุริยวงศ์
-  library/index.html             เว็บไซต์ห้องสมุด
-ยังคงหน้ารอง, user/, ระบบเข้าสู่ระบบ, เมนู, รูปภาพและข้อมูลของบางรัก
-คง sites-config.js, CNAME, URL /exec, ชื่อสถานศึกษา, cache namespace และฐานข้อมูลเดิม
-ไม่เปลี่ยนโค้ด Apps Script ตัวอย่างใน AppsScript/
+ไฟล์ GitHub 2 ชุด
+- hangchat-main_LP360_FAST_V3.zip (14 หน้า index)
+- khlongluang-main_LP360_FAST_V3.zip (12 หน้า index)
 
-จุดที่ปรับเหมือน FAST V3 ของคลองหลวง
-- Public Snapshot สำหรับชื่อสถานศึกษา, โลโก้, Header, ข่าว, เมนู, ข้อมูลผู้อำนวยการ, Template และธีมสี
-- เริ่มแสดงข้อมูลสาธารณะจาก HTML ที่ GitHub สร้างไว้ แล้วโหลดข้อมูลสดตามเดิม
-- Cache-first, รวมคำขอ homefast, preload ภาพ, ปรับขนาด Google Drive/lh3 ตามจอ, lazy load ส่วนด้านล่าง
-- แสดง Template/Palette โดยไม่ซ่อนทั้งหน้าเพื่อรอ Apps Script
-- รูปแบบข่าวพื้นหลังเบลอเหมือนคลองหลวง โหลดภาพเฉพาะสไลด์ที่แสดง
-- หน้า Library เลื่อนถึงส่วนหนังสือจึงเริ่มโหลดหนังสือ
-- คงบริการนักศึกษา TOP 3 และรายการ User ของเขตตามเดิม
-- TOP 3 แบบทดสอบ: แสดง avgScore เหมือนคลองหลวงเมื่อ Apps Script ส่งค่ามา
-  ถ้า Apps Script รุ่นเดิมส่ง percent ให้แสดงเปอร์เซ็นต์เดิม ไม่สร้างคะแนนขึ้นเอง
-- ไม่เพิ่มระบบ Popup ใหม่ของคลองหลวงที่ไม่มีหลักฐานว่า API ของบางรักรองรับ
-- รองรับ publichomesnapshot (ถ้ามี) และ fallback ไป homefast/uicritical/templatecolorsetting ของ Apps Script รุ่นเดิม
-- สำเนาข้อมูลจำกัดเฉพาะฟิลด์สาธารณะ ไม่รวมรายการนักศึกษา, รายการ User, TOP 3, login, token, รหัสผ่าน
-- ไม่ใช้ snapshot เมื่อ login ผู้ดูแลหรือ snapshot อายุเกิน 6 ชั่วโมง / คนละไซต์ / คนละ URL
+ไฟล์ Apps Script 3 ชุด
+- Module3_Admin_LP360_FAST_V3.zip
+- Module3_ITW_LP360_FAST_V3.zip
+- Library_LP360_FAST_V3.zip
 
-วิธีติดตั้ง
-1. สำรอง GitHub repository ปัจจุบัน
-2. แตก ZIP นำไฟล์และโฟลเดอร์ภายใน bangrak-bkk-main ไปวางที่ราก repository
-   หากใช้ชุด Changed Only ให้วางทับเฉพาะไฟล์ในโฟลเดอร์นี้
-   อย่าสร้างโฟลเดอร์ bangrak-bkk-main ซ้อนอีกชั้น
-   ต้องมี .github/workflows/lp360-fast-v3-pages.yml และ tools/ อยู่ครบ
-   ไม่ต้องวางทับ sites-config.js ถ้าเคยแก้ URL หลังส่งต้นฉบับมา
+เริ่มต้น (สำรองโค้ดและไฟล์เดิมก่อนทุกครั้ง)
+1. แตก ZIP ของเว็บไซต์ให้ตรงกับ repository ของตัวเอง
+2. นำไฟล์และโฟลเดอร์ภายใน hangchat-main หรือ khlongluang-main ไปวางที่ราก repository
+   ไม่ต้องสร้างโฟลเดอร์ hangchat-main ซ้อนอีกชั้น
+   ต้องมี sites-config.js, index.html, tools/ และ .github/workflows/ ที่ระดับราก
+   หากแก้ sites-config.js ใน GitHub หลังจากส่งต้นฉบับมา ให้เก็บไฟล์จริงปัจจุบันไว้
+   อย่าเปลี่ยน URL /exec หรือค่าของสถานศึกษาอื่น
 3. GitHub > Settings > Pages > Build and deployment > Source > GitHub Actions
-   ตรวจสอบ custom domain เดิม bangrak-dole.ac.th ใน Settings > Pages
-   หากมี workflow อื่นที่ deploy Pages อยู่ ให้ปิดเฉพาะ workflow deploy ที่ซ้ำกัน
-   คง update-line-seo.yml เดิมไว้ (ใช้เขียน SEO)
+   ถ้าใช้ custom domain อยู่แล้ว ตรวจสอบว่า Settings > Pages ยังเป็นโดเมนเดิม
+   หากมี workflow อื่นที่ deploy Pages อยู่ ให้ปิด workflow deploy ตัวนั้นเพื่อไม่ให้เขียนทับ V3
+   workflow update-line-seo.yml เป็นการปรับ metadata ไม่ใช่ตัว deploy Pages
 4. GitHub > Actions > LP360 FAST V3 - Publish Pages > Run workflow > main
-   รอ Build และ Deploy ผ่าน
-5. ระบบตั้ง refresh ทุก 30 นาที (นาที 17,47 UTC) แต่อาจล่าช้าตาม GitHub Actions
-   ผู้ดูแลยังแก้ข้อมูลจาก Module1Admin ได้ตามเดิม
-   หน้าเว็บตรวจสอบข้อมูลสดตามปกติ ส่วน Snapshot จะอัปเดตเมื่อ Actions ทำงาน
-   กด Run workflow เองได้หลังแก้ข้อมูล ไม่ต้องตั้ง GitHub PAT หรือ Secret
-   ไม่มี webhook ตอนกดบันทึก Dashboard; อาจมีระยะรอ cache ของ Apps Script เดิม
+   รอ Build และ Deploy ผ่านทั้งสองงาน
+   workflow สร้างสำเนาข้อมูล public ใส่ใน index.html เฉพาะ artifact ที่เผยแพร่
+   ไม่ commit ข้อมูลสำรองกลับ repository และไม่ต้องเพิ่ม GitHub PAT หรือ Secret
+   นำไฟล์ขึ้น GitHub ผ่านวิธีที่รักษาโฟลเดอร์ .github ไว้ด้วย (อาจเป็นโฟลเดอร์ซ่อน)
+5. ระบบกำหนดตาราง refresh ทุก 30 นาที (นาที 17 และ 47 UTC)
+   GitHub อาจเริ่มงานช้ากว่ากำหนดและใช้เวลา build/deploy
+   ผู้ดูแลกด Run workflow เองได้เมื่อปรับข้อมูลแล้วต้องการสร้างสำเนาใหม่
+   เว็บอ่านข้อมูลสดจาก Apps Script ในการเข้าหน้าแรกต่อไปด้วย
+6. หากใช้ Apps Script FAST รุ่นเดิมอยู่ สามารถทดสอบ frontend V3 ได้ก่อน
+   API ใหม่ publichomesnapshot ลดจำนวนคำขอในการ build; V3 fallback ไป homefast/uicritical
+   ถ้าต้องการ API ใหม่ ใช้ ZIP Apps Script ให้ตรงประเภทและฐานข้อมูลจริง
+   หากลง FAST V1/V2 แล้ว ให้แทนที่ไฟล์ รหัส.js (ชื่อใน Apps Script อาจเป็น รหัส.gs)
+   สำหรับโครงการเก่าที่มีการแก้ไขอื่นภายหลัง ควรเปรียบเทียบไฟล์และรวมเฉพาะส่วน V3:
+   เงื่อนไข doGet mode=publichomesnapshot และฟังก์ชัน LP360_sanitizePublicSnapshotV3_
+   ห้ามใช้ฐานข้อมูลห้างฉัตรแทนฐานข้อมูลคลองหลวง; รักษาค่าคงที่, Script Properties และ appsscript.json ของแต่ละโครงการ
+   Deploy > Manage deployments > Edit > New version > Deploy (รักษา /exec เดิม)
+   หากยังไม่ได้ตั้ง trigger FAST เดิมและต้องการอุ่น cache ให้เปิด Apps Script editor
+   ตรวจสอบแล้วรัน LP360_installFastHomeWarmup หนึ่งครั้งด้วยบัญชีเจ้าของ
+   ตรวจโควต้า Apps Script หากมีโครงการจำนวนมาก
+   ไม่ต้องเชื่อมต่อบัญชี GitHub ผ่าน Apps Script
 
-หมายเหตุ
-- ZIP นี้แก้เฉพาะเว็บไซต์ GitHub ไม่ได้แก้หรือ Deploy Apps Script ที่ใช้งานจริง
-- API สาธารณะ homefast และ uicritical ต้องทำงานได้สำหรับแต่ละ /exec
-  ระบบ snapshot ใช้ API publichomesnapshot ถ้ามี; หากไม่มีจะใช้ API รุ่นเดิม
-- ถ้า API ไม่ตอบ จะคงหน้าแบบ live fallback โดยไม่ใช้ข้อมูลสมมติ
-- โฟลเดอร์ AppsScript/ ใน ZIP เก็บไว้ตามต้นฉบับ แต่จะไม่คัดลอกไป Pages artifact
-  เพราะเป็นตัวอย่างโค้ดฝั่ง backend ไม่ใช่ทรัพยากรหน้าเว็บไซต์
-- Snapshot เป็นข้อมูลที่ทุกคนเข้าถึงได้: ห้ามใส่ข้อมูลส่วนตัวที่ไม่ควรเผยแพร่ในช่องสาธารณะ
-- ตรวจสอบโครงสร้าง 7 หน้า / sites-config.js / CNAME ผ่าน, ตรวจ JS syntax ผ่าน,
-  ทดสอบ mock API ใหม่ + API เก่า + API ไม่ตอบ และป้องกันฟิลด์นอก allowlist ผ่าน
-- ยังไม่ได้ Deploy จริงและยังไม่ได้วัดเวลาเปิดเว็บไซต์จริง
+ข้อมูลสำรอง HTML
+- ชื่อสถานศึกษา, โลโก้, ภาพ Header, ข้อความ Header, เมนูสาธารณะ
+- ข่าวประชาสัมพันธ์สาธารณะ, ชื่อ/ตำแหน่ง/ภาพผู้อำนวยการ (สำหรับหน้าที่มีกรอบผู้อำนวยการเดิม)
+- Template, palette, การจัดวางข้อความ Header
+- ไม่มีข้อมูลนักศึกษา รหัสผ่าน token รายการ User คะแนน TOP3 หรือข้อมูลระบบเข้าสู่ระบบ
+  (ข้อมูลเหล่านั้นใช้ระบบสดตามเดิม ไม่ใช่ข้อมูลสำเนา V3)
+- ไม่เก็บ snapshot ใน localStorage และไม่ใช้ snapshot เมื่อพบ session ผู้ดูแล
+- ไม่รวม HTML ที่ผู้ใช้กรอกทั้งก้อน; คัดเฉพาะฟิลด์ที่ระบุและตรวจ URL
+- snapshot อายุเกิน 6 ชั่วโมง, คนละ siteKey, คนละ URL /exec หรือข้อมูลไม่พร้อม จะข้าม snapshot
+- ข้อมูลสำรองเป็นข้อมูลที่เปิดให้ทุกคนอ่านได้: โปรดอย่าใส่ข้อมูลส่วนบุคคลที่ไม่ควรเผยแพร่ในช่องข่าว/เมนู/ผู้อำนวยการสาธารณะ
+
+Module1Admin(Dashboard)
+- ยังคงใช้ Dashboard เปลี่ยนข้อมูลเดิมได้โดยใช้ฐานข้อมูลเดิม
+- V3 ไม่ได้เปลี่ยนโค้ด Module1Admin และไม่ได้เพิ่ม webhook ตอนกดบันทึก
+- การอัปเดตแบบ snapshot เกิดจาก GitHub Actions รอบถัดไปหรือ Run workflow
+- ข้อมูลสดอาจมีระยะรอ cache Apps Script (FAST V1/V2 สูงสุดตามปกติ 10 นาที)
+  การแก้ไขตรงชีตจาก Dashboard ที่ไม่ได้ล้าง cache จะรอ cache หมดอายุหรือ trigger อุ่น cache
+- ไม่มีการรับรองตัวเลขเวลาโหลดจริงจนกว่าจะ deploy และวัดผล
+- รูปภาพยังดึงจาก URL ต้นทาง: หากรูปใหญ่หรือโฮสต์ช้า อาจยังโหลดช้า
+- ส่วนบริการนักศึกษา TOP 3, รายการ User, แหล่งเรียนรู้ และข้อมูลอื่นยังโหลดตามระบบเดิม
+
+Rollback: Settings > Pages > Source > Deploy from a branch > main / (root)
+ใช้ไฟล์ FAST V2 เดิมหากต้องการยกเลิก V3 และปิด workflow LP360 FAST V3 - Publish Pages
+
+ทดสอบใน workspace:
+- Node syntax check ผ่านสำหรับ JavaScript ที่แก้ในเว็บไซต์ทั้งสองชุดและ 3 แอป
+- ตรวจ inline script และ marker ครบ 26 index
+- sites-config.js ทั้งสองชุดไม่เปลี่ยนจาก FAST V2 ต้นทาง
+- ทดสอบ allowlist, URL, mock success และ fallback เมื่อ API ไม่ตอบ
+- ยังไม่ได้ deploy จริง ไม่ได้วัด Lighthouse และไม่ได้ทดสอบการบันทึก Dashboard จริง

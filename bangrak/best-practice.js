@@ -25,19 +25,13 @@
     return Date.parse(text)||0;
   };
 
-  async function loadBestPractices() {
+  async function loadBestPractices(event) {
     const status = document.getElementById('bestPracticeStatus');
     const grid = document.getElementById('bestPracticeGrid');
     if (!status || !grid) return;
 
     try {
-      const response = await fetch(API_URL + '&_t=' + Date.now(), {
-        method: 'GET',
-        cache: 'no-store'
-      });
-
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const result = await response.json();
+      const result = await window.LP360PublicPageData.load(API_URL, event?.type.endsWith('-admin-updated'));
       if (result.success === false) throw new Error(result.message || 'โหลดข้อมูลไม่สำเร็จ');
 
       const items = (Array.isArray(result.items)
@@ -60,7 +54,7 @@
         return `<article class="bp-card">
           <div class="bp-poster-wrap">
             <img class="bp-poster" src="${escapeHtml(poster)}"
-                 alt="Best Practice รายการที่ ${index + 1}" loading="lazy">
+                 alt="Best Practice รายการที่ ${index + 1}" loading="lazy" decoding="async">
           </div>
           <a class="bp-open" href="${escapeHtml(fileUrl)}"
              target="_blank" rel="noopener noreferrer">Open file</a>

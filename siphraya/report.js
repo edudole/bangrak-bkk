@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL)||'https://script.google.com/macros/s/AKfycbxba2Enfzaz4wu7supLpkW2V-3aQLk4AG6KtPjc6GczcifG4J7wXpcE85pmAZsoKXdBhg/exec';
+const API=(window.APP_CONFIG&&window.APP_CONFIG.API_URL) || '';
 const state={items:[],query:''};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 function filtered(){const q=state.query.trim().toLowerCase();if(!q)return state.items;return state.items.filter(x=>`${x.order} ${x.title} ${x.reporter} ${x.type}`.toLowerCase().includes(q));}

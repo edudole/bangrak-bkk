@@ -1,16 +1,18 @@
 /* LP360 central site configuration
  * แก้ URL /exec หลักของทุกเว็บไซต์ และ Student Profile เฉพาะเว็บไซต์ที่ใช้งาน ที่ไฟล์นี้ไฟล์เดียว
- * เวลาเพิ่มตำบล: copy /tambon1 -> /tambon4 แล้วเพิ่ม entry tambon4 ด้านล่าง
+ * โครงสร้างประกอบด้วยอำเภอ 1 แห่ง ตำบล 8 แห่ง ห้องสมุด 1 แห่ง และหน้า User 8 หน้า
  */
 (() => {
   'use strict';
   // ===== Global shared icon =====
+  // แก้ URL รูปที่นี่จุดเดียว แล้วใช้ร่วมกันกับเว็บอำเภอ/ตำบล/ห้องสมุด และ /user/*.html
   const GLOBAL_ICON_URL = 'https://static.wixstatic.com/media/a503e5_5ae78aea1fb84b229232218de4efd668~mv2.png';
 
   // ===== User iframe pages =====
-
-const USER_PAGES = Object.freeze({
-  '5': Object.freeze({
+  // เพิ่มไฟล์ใหม่: copy /user/1.html -> /user/2.html แล้วเพิ่ม entry "2" ที่นี่
+  // User 2-25: ใส่ EXEC_URL เมื่อพร้อมใช้งาน; หากว่างจะแสดงข้อความแจ้งให้กำหนดค่า
+  const USER_PAGES = Object.freeze({
+      '5': Object.freeze({
     EXEC_URL: 'https://script.google.com/macros/s/AKfycbxvO6KPb3SFNGVwryBgsx9YtlbAFd4Rq0E9nJ6mhmpJtU1ra9_KYNLPH9YzMyly1nNo/exec',
     SEO_TITLE: 'ศกร.ระดับแขวงมหาพฤฒาราม',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
@@ -35,14 +37,10 @@ const USER_PAGES = Object.freeze({
     SEO_TITLE: 'ศกร.ระดับระดับแขวงบางรัก',
     SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
   }),
-   'admin': Object.freeze({
-    EXEC_URL: '',
-    SEO_TITLE: 'สกร.ระดับระดับเขตบางรัก',
-    SEO_DESCRIPTION: 'เรียนรู้ทุกที่ ทุกเวลา ทุกช่วงวัย'
-  })
-});
 
-  const SITES = Object.freeze({
+  });
+
+const SITES = Object.freeze({
     district: Object.freeze({
       SITE_TYPE: 'DISTRICT',
       SEO_TITLE: "สกร.ระดับเขตบางรัก",
@@ -100,6 +98,7 @@ const USER_PAGES = Object.freeze({
     }),
   });
 
+
   function detectSiteKey() {
     const script = document.currentScript;
     let basePath = '/';
@@ -116,16 +115,17 @@ const USER_PAGES = Object.freeze({
 
   const SITE_KEY = detectSiteKey();
   const site = SITES[SITE_KEY] || SITES.district;
+  const mainExecUrl = String(site.MAIN_EXEC_URL || '').trim();
   const cfg = Object.freeze({
     SITE_KEY,
     SITE_TYPE: site.SITE_TYPE,
     SEO_TITLE: site.SEO_TITLE || '',
     SEO_DESCRIPTION: site.SEO_DESCRIPTION || '',
-    EXEC_URL: site.MAIN_EXEC_URL,
-    API_URL: site.MAIN_EXEC_URL,
-    MAIN_EXEC_URL: site.MAIN_EXEC_URL,
+    EXEC_URL: mainExecUrl,
+    API_URL: mainExecUrl,
+    MAIN_EXEC_URL: mainExecUrl,
     STUDENT_PROFILE_EXEC_URL: site.STUDENT_PROFILE_EXEC_URL || '',
-    CACHE_PREFIX: site.CACHE_PREFIX,
+    CACHE_PREFIX: site.CACHE_PREFIX || `LP360:${site.SITE_TYPE}:${SITE_KEY}:`,
     GLOBAL_ICON_URL: GLOBAL_ICON_URL
   });
 

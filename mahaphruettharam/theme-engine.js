@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const SITE_ID = 'TAMBOL';
-  const API_URL = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || (window.SiteFast && window.SiteFast.API_URL) || 'https://script.google.com/macros/s/AKfycby7DjChYbHHeFr2aiPFzORgzGpTcsWmkyo80g7RXc3Vfmn7rV7lN5QhORBAgQpSNRmg/exec';
+  const API_URL = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || (window.SiteFast && window.SiteFast.API_URL) || '';
   const STORAGE_KEY = 'LP360:' + SITE_ID + ':theme:v1';
   const STORAGE_TIME_KEY = STORAGE_KEY + ':checkedAt';
   const REMOTE_TTL = 5 * 60 * 1000;

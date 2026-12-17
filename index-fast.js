@@ -247,11 +247,24 @@
   function getHomeFast() {
     if (homeFastPromise) return homeFastPromise;
     if (window.LP360_V4) {
+      // Network refresh begins in the head. Use an existing public cache only if it is slow/fails.
       const live = window.__SITE_HOMEFAST_PREFETCH || networkJson(API_URL + '?mode=homefast&fresh=1&_ts='+Date.now(), {forever:false});
-      homeFastPromise = Promise.resolve(live).then(result=>{
-        if (!result || result.success === false) throw new Error('โหลดข้อมูลล่าสุดไม่สำเร็จ');
-        return optimizeHomeFastPayload(result);
-      }).catch(error=>{ homeFastPromise=null; throw error; });
+      const cached = readCache(HOMEFAST_CACHE_KEY, 2*60*1000);
+      const staleOnError = readCache(HOMEFAST_CACHE_KEY, HOMEFAST_STALE_TTL);
+      const request = Promise.resolve(live).then(result=>{
+        if (!result || result.success === false) throw new Error('โหลดข้อมูลไม่สำเร็จ');
+        const optimized=optimizeHomeFastPayload(result);
+        writeCache(HOMEFAST_CACHE_KEY,optimized);
+        return optimized;
+      });
+      const display = cached
+        ? Promise.race([request,sleep(1200).then(()=>optimizeHomeFastPayload(cached.data))])
+          .catch(()=>optimizeHomeFastPayload(cached.data))
+        : request.catch(error=>{if(staleOnError)return optimizeHomeFastPayload(staleOnError.data);throw error;});
+      homeFastPromise=display.catch(error=>{homeFastPromise=null;throw error;});
+      // Subsequent section reads can see the network's newer value once it arrives.
+      const initialPromise=homeFastPromise;
+      request.then(value=>{if(homeFastPromise===initialPromise)homeFastPromise=Promise.resolve(value);}).catch(()=>{});
       return homeFastPromise;
     }
 
@@ -296,13 +309,20 @@
   }
 
   async function homePart(name) {
+    // Fresh header/logo/menu and text are independent from the cached full homepage.
+    if(window.LP360_V4?.getPart && (name==='images'||name==='about'||(window.LP360_V4.published?.()&&(name==='news'||name==='boss')))){
+      try {
+        const part=await window.LP360_V4.getPart(name);
+        if(part)return part;
+      } catch(error){ console.warn('header part fallback:',name,error); }
+    }
     try {
       const result = await getHomeFast();
       const data = result?.data || result || {};
       if (Object.prototype.hasOwnProperty.call(data, name)) return data[name];
     } catch (error) {
       console.warn('homefast fallback:', error);
-      if (window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw error;
+      // All modes retain their independent public endpoint fallback.
     }
 
     const fallbackModes = {
@@ -313,7 +333,7 @@
       boss: 'boss',
       setting: 'setting'
     };
-    if(window.LP360_V4 && ['images','about','news','boss'].includes(name)) throw new Error('ข้อมูลล่าสุดไม่ครบ: '+name);
+
     const mode = fallbackModes[name];
     if (!mode) return undefined;
 
@@ -525,7 +545,7 @@ function finishHeroOverlayProgress(overlay, imageUrl) {
   setTimeout(() => { state.wrap.hidden = true; }, 420);
 }
 
-async function loadWebsiteImages(snapshot = null) {
+async function loadWebsiteImages(snapshot = null, background = false) {
   if (!snapshot && window.LP360_PUBLIC_HOME?.images) {
     const publicImages = window.LP360_PUBLIC_HOME.images;
     await loadWebsiteImages(publicImages);
@@ -622,7 +642,8 @@ if (heroOverlayUrl && !snapshot) {
     heroImage.fetchPriority = 'high';
     heroImage.decoding = 'async';
 
-    showHeroOverlayProgress(overlay, heroFastUrl);
+    const trackProgress = !background || !window.LP360HeroProgress?.getState?.()?.imageReady;
+    if (trackProgress) showHeroOverlayProgress(overlay, heroFastUrl);
 
     heroImage.onload = () => {
       if (window.__SITE_HERO_FAST_URL !== heroFastUrl) return;
@@ -640,13 +661,14 @@ if (heroOverlayUrl && !snapshot) {
       overlay.style.backgroundRepeat = 'no-repeat';
 
       overlay.classList.add('website-hero-ready');
-      finishHeroOverlayProgress(overlay, heroFastUrl);
+      if (trackProgress) finishHeroOverlayProgress(overlay, heroFastUrl);
       window.LP360_V4?.mark('heroImage');
     };
 
     heroImage.onerror = () => {
+      if (window.__SITE_HERO_FAST_URL !== heroFastUrl) return;
       overlay.classList.add('website-hero-ready');
-      finishHeroOverlayProgress(overlay, heroFastUrl);
+      if (trackProgress) finishHeroOverlayProgress(overlay, heroFastUrl);
       if (window.__SITE_HERO_FAST_URL === heroFastUrl) window.LP360_V4?.mark('heroImage');
     };
 
@@ -1141,6 +1163,8 @@ async function openNewsPopup(item) {
     loadNews();
 
   });
+  window.LP360_V4?.subscribe?.('images', () => loadWebsiteImages(null, true));
+  window.LP360_V4?.subscribe?.('news', () => loadNews());
   document.addEventListener('news-admin-updated', () => {
     window.SiteFast?.clear('homefast');
     loadNews();
@@ -1302,6 +1326,7 @@ async function openNewsPopup(item) {
   }
 
   document.addEventListener('DOMContentLoaded', loadAnnouncement);
+  window.LP360_V4?.subscribe?.('about', loadAnnouncement);
 })();
 
 
@@ -1333,6 +1358,7 @@ async function openNewsPopup(item) {
     element.hidden = !content;
   }
 
+  window.LP360_V4?.subscribe?.('about', loadSiteContent);
   async function loadSiteContent() {
     const publicHero=window.LP360_PUBLIC_HOME?.about?.hero;
     if(publicHero){
@@ -2308,7 +2334,7 @@ window.STUDENT_PROFILE_WEB_APP_URL =
     window.APP_CONFIG.EXEC_URL;
 
   const LEVELS = ['ประถม', 'ม.ต้น', 'ม.ปลาย'];
-  const CACHE_KEY = 'LP360:DISTRICT:studentServiceTop3:v8-top3-heading-org';
+  const CACHE_KEY = 'LP360:DISTRICT:studentServiceTop3:v9-quiz-avg-score-all';
   const CACHE_AGE = 5 * 60 * 1000;
   const AUTO_ROTATE_DELAY = 4000;
   let rankingData = null;
@@ -2364,12 +2390,10 @@ window.STUDENT_PROFILE_WEB_APP_URL =
     const fullName = String(row.fullName || row.teacher || '').trim();
     const displayName = String(row.displayName || '').trim() || displayFirstName(fullName);
     const photoUrl = String(row.photoUrl || '').trim();
-    const avg = row.avgScore;
-    const validAvg = avg !== undefined && avg !== null && String(avg).trim() !== '' && Number.isFinite(Number(avg));
-    const percent = Number(row.percent);
-    const valueText = type === 'quiz' && validAvg
-      ? Number(avg).toFixed(1)
-      : (row.percent !== undefined && row.percent !== null && String(row.percent).trim() !== '' && Number.isFinite(percent) ? percent.toFixed(2) + '%' : '—');
+    const avgScoreNumber = Number(row.avgScore);
+    const valueText = type === 'quiz'
+      ? (Number.isFinite(avgScoreNumber) ? avgScoreNumber.toFixed(1) : '—')
+      : `${Number(row.percent || 0).toFixed(2)}%`;
     const photo = photoUrl
       ? `<img class="student-service-podium-photo" src="${escapeHtml(photoUrl)}" alt="รูป ${escapeHtml(fullName || displayName)}" loading="lazy" decoding="async"><span class="student-service-podium-fallback" hidden aria-hidden="true"><i class="fa-solid fa-user"></i></span>`
       : `<span class="student-service-podium-fallback" aria-hidden="true"><i class="fa-solid fa-user"></i></span>`;
@@ -2502,7 +2526,7 @@ window.STUDENT_PROFILE_WEB_APP_URL =
         result = await window.SiteFast.fetchMode(
           'studentServiceTop3',
           {},
-          { key: 'studentServiceTop3:v8-top3-heading-org', ttl: CACHE_AGE }
+          { key: 'studentServiceTop3:v9-quiz-avg-score-all', ttl: CACHE_AGE }
         );
       } else {
         const separator = STUDENT_SERVICE_API_URL.includes('?') ? '&' : '?';
@@ -2515,6 +2539,16 @@ window.STUDENT_PROFILE_WEB_APP_URL =
       }
       if (!result || (!result.worksheet && !result.quiz)) {
         throw new Error('รูปแบบข้อมูลไม่ถูกต้อง');
+      }
+
+      const quizRows = LEVELS.flatMap(level =>
+        result.quiz && Array.isArray(result.quiz[level]) ? result.quiz[level] : []
+      );
+      const missingAvgScore = quizRows.some(row =>
+        row && !Object.prototype.hasOwnProperty.call(row, 'avgScore')
+      );
+      if (missingAvgScore) {
+        throw new Error('Apps Script อำเภอยังไม่ส่ง avgScore กรุณา Deploy เวอร์ชันใหม่');
       }
 
       rankingData = result;
@@ -3519,6 +3553,7 @@ state.items = (result.activities || [])
     });
   }
 
+  window.LP360_V4?.subscribe?.('boss', loadBoss);
   async function loadBoss() {
     if (window.LP360_PUBLIC_HOME?.boss) renderBoss(normalizeBoss({boss:window.LP360_PUBLIC_HOME.boss}));
     try {
